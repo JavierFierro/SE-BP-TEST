@@ -1,0 +1,98 @@
+# SE BP TEST
+
+Aplicación de prueba del dominio bancario con CRUD completo sobre **Clientes**, **Cuentas**, **Movimientos** y **Reportes** de estado de cuenta.
+
+- **Frontend** — Angular 19 ([FrontEnd/](FrontEnd/))
+- **Backend** — Spring Boot 3.5 / Java 17, arquitectura hexagonal ([BackEnd/](BackEnd/))
+- **Base de datos** — PostgreSQL 16, esquema gestionado con Flyway ([BackEnd/src/main/resources/db/migration/](BackEnd/src/main/resources/db/migration/))
+
+## Requisitos previos
+
+- **Docker** y **Docker Compose** instalados y en ejecución. Todo lo demás (Java, Maven, Node, Angular CLI, Postgres) se resuelve dentro de los contenedores — no se necesitan instalaciones locales.
+
+## Levantar todo de una sola vez
+
+Desde la raíz del proyecto:
+
+```bash
+docker compose up -d --build
+```
+
+Ese comando construye las tres imágenes y las arranca en segundo plano. En el primer arranque, el contenedor `db` ejecuta [BaseDatos.sql](BaseDatos.sql) (que crea la base de datos `sebptest`) y, una vez que reporta estado saludable, el backend arranca y Flyway aplica las migraciones V1–V4.
+
+Cuando todo esté arriba:
+
+| Servicio | URL                                              |
+| -------- | ------------------------------------------------ |
+| Frontend | http://localhost:4200                            |
+| Backend  | http://localhost:8080                            |
+| Postgres | `localhost:5433` (host) / `db:5432` (interno)    |
+
+## Configuración
+
+Las credenciales de la base de datos viven en [.env](.env) en la raíz del proyecto:
+
+```
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=postgres
+```
+
+Cámbialas para cualquier uso que no sea desarrollo local. El backend las lee como variables de entorno cableadas en [docker-compose.yml](docker-compose.yml) y aplicadas vía [BackEnd/src/main/resources/application.yaml](BackEnd/src/main/resources/application.yaml).
+
+CORS ya está preconfigurado para permitir `http://localhost:*` en [BackEnd/.../WebConfig.java](BackEnd/src/main/java/bp/se/prueba/infrastructure/input/adapter/rest/config/WebConfig.java), de modo que la app Angular en `:4200` puede llamar a la API en `:8080` directamente.
+
+## API REST
+
+Todos los endpoints se sirven desde `http://localhost:8080`.
+
+### Clientes — `/clientes`
+
+| Método | Ruta                                  | Descripción                       |
+| ------ | ------------------------------------- | --------------------------------- |
+| GET    | `/clientes`                           | Listar todos los clientes         |
+| GET    | `/clientes/identificacion/{id}`       | Buscar por identificación         |
+| POST   | `/clientes`                           | Crear cliente                     |
+| PUT    | `/clientes/{id_cliente}`              | Actualizar cliente                |
+| DELETE | `/clientes/{id_cliente}`              | Eliminar cliente                  |
+
+### Cuentas — `/cuentas`
+
+| Método | Ruta                                              | Descripción                              |
+| ------ | ------------------------------------------------- | ---------------------------------------- |
+| GET    | `/cuentas`                                        | Listar todas las cuentas                 |
+| GET    | `/cuentas/cliente/{id_cliente}`                   | Listar cuentas por id de cliente         |
+| GET    | `/cuentas/cliente/identificacion/{identificacion}`| Listar cuentas por identificación        |
+| POST   | `/cuentas`                                        | Crear cuenta                             |
+| PUT    | `/cuentas/{id_cuenta}`                            | Actualizar cuenta                        |
+| DELETE | `/cuentas/{id_cuenta}`                            | Eliminar cuenta                          |
+
+### Movimientos — `/movimientos`
+
+| Método | Ruta                                          | Descripción                              |
+| ------ | --------------------------------------------- | ---------------------------------------- |
+| GET    | `/movimientos`                                | Listar todos los movimientos             |
+| GET    | `/movimientos/cuenta/{id_cuenta}`             | Listar movimientos por id de cuenta      |
+| GET    | `/movimientos/cuenta/numero/{numero_cuenta}`  | Listar movimientos por número de cuenta  |
+| POST   | `/movimientos`                                | Crear movimiento                         |
+| PUT    | `/movimientos/{id_movimiento}`                | Actualizar movimiento                    |
+| DELETE | `/movimientos/{id_movimiento}`                | Eliminar movimiento                      |
+
+### Reportes — `/reportes`
+
+| Método | Ruta                                | Descripción                                          |
+| ------ | ----------------------------------- | ---------------------------------------------------- |
+| GET    | `/reportes/{identificacion}`        | Estado de cuenta (PDF) de un cliente                 |
+| GET    | `/reportes/{identificacion}/data`   | Estado de cuenta (JSON) de un cliente                |
+
+Ambos endpoints de reporte aceptan los parámetros opcionales `desde` y `hasta` (rango de fechas).
+
+## Estructura del proyecto
+
+```
+.
+├── BackEnd/           Servicio Spring Boot (hexagonal: domain / application / infrastructure)
+├── FrontEnd/          SPA Angular 19 (pages, services, models)
+├── BaseDatos.sql      Inicializa la base de datos `sebptest` en el primer arranque
+├── docker-compose.yml Orquesta db, backend y frontend
+└── .env               Credenciales de Postgres consumidas por docker-compose
+```

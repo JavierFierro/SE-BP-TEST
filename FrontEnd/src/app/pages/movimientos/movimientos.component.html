@@ -1,0 +1,77 @@
+<section class="page">
+  <h2 class="page-title">Movimientos</h2>
+
+  <div class="toolbar">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Número de cuenta"
+      [(ngModel)]="searchNumero"
+      name="searchNumero"
+      (keyup.enter)="buscar()"
+      [disabled]="loading"
+    />
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="buscar()"
+      [disabled]="loading || !searchNumero.trim()"
+    >
+      {{ loading ? 'Cargando...' : 'Buscar' }}
+    </button>
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="openCreate()"
+    >
+      Crear
+    </button>
+  </div>
+
+  @if (errorMsg) {
+    <p class="error">{{ errorMsg }}</p>
+  }
+  @if (notFoundMsg) {
+    <p class="not-found">{{ notFoundMsg }}</p>
+  }
+
+  @if (list.length > 0) {
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Identificación</th>
+          <th>Número Cuenta</th>
+          <th>Tipo Cuenta</th>
+          <th>Tipo Movimiento</th>
+          <th>Valor</th>
+          <th>Saldo</th>
+          <th>Creado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (m of list; track m.id_movimiento) {
+          <tr>
+            <td>{{ m.cuenta.cliente.persona.nombre }}</td>
+            <td>{{ m.cuenta.cliente.persona.identificacion }}</td>
+            <td>{{ m.cuenta.numero_cuenta }}</td>
+            <td>{{ m.cuenta.tipo_cuenta }}</td>
+            <td>{{ m.tipo_movimiento }}</td>
+            <td [class.value-pos]="m.valor >= 0" [class.value-neg]="m.valor < 0">
+              {{ m.valor | number: '1.2-2' }}
+            </td>
+            <td>{{ m.saldo | number: '1.2-2' }}</td>
+            <td>{{ m.createdDate | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
+
+@if (showCreate) {
+  <app-movimiento-create
+    (cancel)="closeCreate()"
+    (saved)="onCreated($event)"
+  />
+}

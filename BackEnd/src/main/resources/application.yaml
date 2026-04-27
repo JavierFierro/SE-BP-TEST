@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: SE BP TEST
+  flyway:
+    url: ${JDBC_URL}
+    user: ${JDBC_USERNAME}
+    password: ${JDBC_PASSWORD}
+    enable: true
+    schemas: public
+    validate-on-migrate: true
+    locations: db/migration
+  datasource:
+    url: ${JDBC_URL}
+    username: ${JDBC_USERNAME}
+    password: ${JDBC_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: public
+    show-sql: false
+
+config:
+  movimiento:
+    limit: 1000

@@ -1,0 +1,113 @@
+<section class="page">
+  <h2 class="page-title">Clientes</h2>
+
+  <div class="toolbar">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Identificación"
+      [(ngModel)]="searchId"
+      name="searchId"
+      (keyup.enter)="buscarPorId()"
+      [disabled]="loading"
+    />
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="buscarPorId()"
+      [disabled]="loading || !searchId.trim()"
+    >
+      {{ loading ? 'Cargando...' : 'Buscar' }}
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="buscarTodos()" [disabled]="loading">
+      {{ loading ? 'Cargando...' : 'Buscar Todos' }}
+    </button>
+    <button type="button" class="btn btn-primary" (click)="openCreate()">Nuevo</button>
+  </div>
+
+  @if (errorMsg) {
+    <p class="error">{{ errorMsg }}</p>
+  }
+  @if (notFoundMsg) {
+    <p class="not-found">{{ notFoundMsg }}</p>
+  }
+
+  @if (list.length > 0) {
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Identificación</th>
+          <th>Nombre</th>
+          <th>Género</th>
+          <th>Edad</th>
+          <th>Teléfono</th>
+          <th>Dirección</th>
+          <th>Estado</th>
+          <th>Creado</th>
+          <th>Actualizado</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of list; track c.id_cliente ?? c.persona.identificacion) {
+          <tr>
+            <td>{{ c.persona.identificacion }}</td>
+            <td>{{ c.persona.nombre }}</td>
+            <td>{{ c.persona.genero }}</td>
+            <td>{{ c.persona.edad }}</td>
+            <td>{{ c.persona.telefono }}</td>
+            <td>{{ c.persona.direccion }}</td>
+            <td>
+              <span class="badge" [class.badge-on]="c.estado" [class.badge-off]="!c.estado">
+                {{ c.estado ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td>{{ c.persona.createdDate | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+            <td>{{ c.persona.updatedDate | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+            <td class="col-actions">
+              <div class="actions">
+                <button type="button" class="btn-action btn-update" (click)="openEdit(c)">Actualizar</button>
+                <button type="button" class="btn-action btn-delete" (click)="askDelete(c)">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else if (hasSearched && !loading && !errorMsg && !notFoundMsg) {
+    <p class="empty">No hay clientes registrados.</p>
+  }
+</section>
+
+@if (showForm) {
+  <app-cliente-form
+    [cliente]="editing"
+    (cancel)="closeForm()"
+    (saved)="onSaved()"
+  />
+}
+
+@if (confirmingDelete) {
+  <div class="modal-overlay" (click)="cancelDelete()"></div>
+  <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <header class="confirm-header">
+      <h3 id="confirm-title">Confirmar eliminación</h3>
+    </header>
+    <div class="confirm-body">
+      <p>
+        ¿Está seguro de eliminar al cliente
+        <strong>{{ confirmingDelete.persona.nombre }}</strong>
+        (Identificación: {{ confirmingDelete.persona.identificacion }})?
+      </p>
+      @if (deleteErrorMsg) {
+        <p class="error">{{ deleteErrorMsg }}</p>
+      }
+    </div>
+    <footer class="confirm-footer">
+      <button type="button" class="btn btn-light" (click)="cancelDelete()" [disabled]="deleting">Cancelar</button>
+      <button type="button" class="btn btn-danger" (click)="confirmDelete()" [disabled]="deleting">
+        {{ deleting ? 'Eliminando...' : 'Aceptar' }}
+      </button>
+    </footer>
+  </div>
+}

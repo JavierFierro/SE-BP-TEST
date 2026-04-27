@@ -1,0 +1,474 @@
+{
+  "info": {
+    "_postman_id": "2da67374-9b25-4c68-9b2c-9e633a7960f7",
+    "name": "SE-BP-TEST-BACKEND",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "16822041"
+  },
+  "item": [
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Get All Clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/clientes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "clientes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cliente By id",
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {}
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/clientes/identificacion/0920501624",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "clientes",
+                "identificacion",
+                "0920501624"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Save Cliente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"identificacion\":\"09217894\",\n    \"nombre\": \"Juan\",\n    \"genero\": \"Masculino\",\n    \"edad\": \"22\",\n    \"direccion\":\"13 junio y Equinoccial\",\n    \"telefono\":\"098874587\",\n    \"contrasena\": \"1245\",\n    \"estado\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/clientes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "clientes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Cliente",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"identificacion\":\"09217894\",\n    \"nombre\": \"Juan\",\n    \"genero\": \"Masculino\",\n    \"edad\": \"22\",\n    \"direccion\":\"13 junio y Equinoccial\",\n    \"telefono\":\"098874587\",\n    \"contrasena\": \"1245\",\n    \"estado\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/clientes/608dc59d-9205-4e0b-a6a0-d34c03a4a5cd",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "clientes",
+                "608dc59d-9205-4e0b-a6a0-d34c03a4a5cd"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/clientes/608dc59d-9205-4e0b-a6a0-d34c03a4a5cd",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "clientes",
+                "608dc59d-9205-4e0b-a6a0-d34c03a4a5cd"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cuenta",
+      "item": [
+        {
+          "name": "Get All Cuentas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cuentas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cuentas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cuentas By Client Identification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cuentas/cliente/identificacion/0920501624",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cuentas",
+                "cliente",
+                "identificacion",
+                "0920501624"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Save Cuenta",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"numero_cuenta\": \"123456789\",\n    \"tipo_cuenta\": \"CUENTA_CORRIENTE\",\n    \"saldo_inicial\": 100,\n    \"estado\": true,\n    \"id_cliente\": \"96d4b6c2-7e90-40e4-b88f-c8f8e27aae7a\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/cuentas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cuentas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Cuenta",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"numero_cuenta\":\"585545\",\n    \"tipo_cuenta\":\"CUENTA_CORRIENTE\",\n    \"saldo_inicial\":1000.00,\n    \"estado\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/cuentas/fd64c6fc-25c9-42f1-8505-2e14b8cc3f34",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cuentas",
+                "fd64c6fc-25c9-42f1-8505-2e14b8cc3f34"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Cuenta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cuentas/0a00737e-3c2c-48e4-9583-b868d6b76225",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cuentas",
+                "0a00737e-3c2c-48e4-9583-b868d6b76225"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Movimientos",
+      "item": [
+        {
+          "name": "Get All Movimientos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/movimientos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "movimientos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Movimiento By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8001/api/movimientos/348",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8001",
+              "path": [
+                "api",
+                "movimientos",
+                "348"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Movimientos by Numero Cuenta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/movimientos/cuenta/numero/123456789",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "movimientos",
+                "cuenta",
+                "numero",
+                "123456789"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Save Movimiento",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"tipo_movimiento\":\"DEBITO\",\n    \"valor\":25.50,\n    \"id_cuenta\": \"4725dd21-82ab-45b4-916f-62cec140e737\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/movimientos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "movimientos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Movimiento",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"tipo_movimiento\":\"CREDITO\",\n    \"valor\":540.00,\n    \"saldo\":540.00,\n    \"id_cuenta\": \"0a00737e-3c2c-48e4-9583-b868d6b76225\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/movimientos/3e2caad3-07e2-49e5-a661-b036787859a0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "movimientos",
+                "3e2caad3-07e2-49e5-a661-b036787859a0"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Movimiento",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/movimientos/3e2caad3-07e2-49e5-a661-b036787859a0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "movimientos",
+                "3e2caad3-07e2-49e5-a661-b036787859a0"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reporte",
+      "item": [
+        {
+          "name": "Generate Reporte",
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {}
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/reportes/0920501624?startDate=2026-03-20&endDate=2026-04-30",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "reportes",
+                "0920501624"
+              ],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "2026-03-20"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-04-30"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Reporte Data",
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {}
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/reportes/0920501624/data?startDate=2026-03-20&endDate=2026-04-30",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "reportes",
+                "0920501624",
+                "data"
+              ],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "2026-03-20"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-04-30"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

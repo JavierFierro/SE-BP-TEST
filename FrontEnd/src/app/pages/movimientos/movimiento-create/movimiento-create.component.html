@@ -1,0 +1,125 @@
+<div class="modal-overlay" (click)="onCancel()"></div>
+
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="movimiento-create-title">
+  <header class="modal-header">
+    <h3 id="movimiento-create-title">
+      @switch (step) {
+        @case ('identificacion') { Identificación del Cliente }
+        @case ('select') { Seleccionar Cuenta }
+        @case ('form') { Nuevo Movimiento }
+      }
+    </h3>
+  </header>
+
+  @if (step === 'identificacion') {
+    <div class="modal-body">
+      <div class="field">
+        <label>Identificación del Cliente <span class="req">*</span></label>
+        <input
+          type="text"
+          [(ngModel)]="identificacion"
+          name="identificacion"
+          (keyup.enter)="fetchCuentas()"
+          autocomplete="off"
+          [disabled]="loadingCuentas"
+        />
+      </div>
+
+      @if (cuentasError) { <p class="error">{{ cuentasError }}</p> }
+      @if (cuentasNotFound) { <p class="not-found">{{ cuentasNotFound }}</p> }
+    </div>
+
+    <footer class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="loadingCuentas">Cancelar</button>
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="fetchCuentas()"
+        [disabled]="!identificacion.trim() || loadingCuentas"
+      >
+        {{ loadingCuentas ? 'Cargando...' : 'Continuar' }}
+      </button>
+    </footer>
+  }
+
+  @if (step === 'select') {
+    <div class="cuenta-banner">
+      <span>
+        Cliente: <strong>{{ identificacion }}</strong>
+      </span>
+      <button type="button" class="link-btn" (click)="backToIdentificacion()">Cambiar</button>
+    </div>
+
+    <div class="modal-body">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Número Cuenta</th>
+            <th>Tipo Cuenta</th>
+            <th>Saldo Inicial</th>
+            <th>Estado</th>
+            <th class="col-actions"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of cuentas; track c.id_cuenta ?? c.numero_cuenta) {
+            <tr>
+              <td>{{ c.numero_cuenta }}</td>
+              <td>{{ c.tipo_cuenta }}</td>
+              <td>{{ c.saldo_inicial | number: '1.2-2' }}</td>
+              <td>
+                <span class="badge" [class.badge-on]="c.estado" [class.badge-off]="!c.estado">
+                  {{ c.estado ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+              <td class="col-actions">
+                <button type="button" class="btn-action btn-update" (click)="selectCuenta(c)">Seleccionar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+    </footer>
+  }
+
+  @if (step === 'form' && selectedCuenta) {
+    <div class="cuenta-banner">
+      <span>
+        Cuenta: <strong>{{ selectedCuenta.numero_cuenta }}</strong>
+        ({{ selectedCuenta.tipo_cuenta }})
+      </span>
+      <button type="button" class="link-btn" (click)="backToSelect()" [disabled]="submitting">Cambiar</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modal-body">
+      <div class="field">
+        <label>Tipo de Movimiento <span class="req">*</span></label>
+        <select formControlName="tipo_movimiento">
+          <option value="">Seleccionar...</option>
+          <option value="CREDITO">CREDITO</option>
+          <option value="DEBITO">DEBITO</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Valor <span class="req">*</span></label>
+        <input type="number" step="0.01" formControlName="valor" />
+      </div>
+
+      @if (errorMsg) {
+        <p class="error">{{ errorMsg }}</p>
+      }
+
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="submitting">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid || submitting">
+          {{ submitting ? 'Guardando...' : 'Guardar' }}
+        </button>
+      </footer>
+    </form>
+  }
+</div>

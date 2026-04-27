@@ -1,0 +1,68 @@
+<div class="modal-overlay" (click)="onCancel()"></div>
+
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="cliente-form-title">
+  <header class="modal-header">
+    <h3 id="cliente-form-title">{{ isEdit ? 'Actualizar Cliente' : 'Nuevo Cliente' }}</h3>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modal-body">
+    <div class="field">
+      <label>Identificación <span class="req">*</span></label>
+      <input type="text" formControlName="identificacion" autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label>Nombre <span class="req">*</span></label>
+      <input type="text" formControlName="nombre" autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label>Género <span class="req">*</span></label>
+      <select formControlName="genero">
+        <option value="">Seleccionar...</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Femenino">Femenino</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Edad <span class="req">*</span></label>
+      <input type="number" min="0" max="120" formControlName="edad" />
+    </div>
+
+    <div class="field">
+      <label>Dirección <span class="req">*</span></label>
+      <input type="text" formControlName="direccion" autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label>Teléfono <span class="req">*</span></label>
+      <input type="tel" formControlName="telefono" autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label>Contraseña <span class="req">*</span></label>
+      <input type="password" formControlName="contrasena" autocomplete="new-password" />
+    </div>
+
+    <div class="field">
+      <label>Estado <span class="req">*</span></label>
+      <select formControlName="estado">
+        <option value="">Seleccionar...</option>
+        <option value="true">Activo</option>
+        <option value="false">Inactivo</option>
+      </select>
+    </div>
+
+    @if (errorMsg) {
+      <p class="error">{{ errorMsg }}</p>
+    }
+
+    <footer class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="submitting">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || submitting">
+        {{ submitting ? 'Guardando...' : 'Guardar' }}
+      </button>
+    </footer>
+  </form>
+</div>

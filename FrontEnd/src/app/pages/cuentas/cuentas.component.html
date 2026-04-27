@@ -1,0 +1,109 @@
+<section class="page">
+  <h2 class="page-title">Cuentas</h2>
+
+  <div class="toolbar">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Identificación del cliente"
+      [(ngModel)]="searchId"
+      name="searchId"
+      (keyup.enter)="buscar()"
+      [disabled]="loading"
+    />
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="buscar()"
+      [disabled]="loading || !searchId.trim()"
+    >
+      {{ loading ? 'Cargando...' : 'Buscar' }}
+    </button>
+    <button type="button" class="btn btn-primary" (click)="openCreate()">Crear</button>
+  </div>
+
+  @if (errorMsg) {
+    <p class="error">{{ errorMsg }}</p>
+  }
+  @if (notFoundMsg) {
+    <p class="not-found">{{ notFoundMsg }}</p>
+  }
+
+  @if (list.length > 0) {
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Identificación</th>
+          <th>Número Cuenta</th>
+          <th>Tipo Cuenta</th>
+          <th>Saldo Inicial</th>
+          <th>Estado</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of list; track c.id_cuenta ?? c.numero_cuenta) {
+          <tr>
+            <td>{{ c.cliente.persona.nombre }}</td>
+            <td>{{ c.cliente.persona.identificacion }}</td>
+            <td>{{ c.numero_cuenta }}</td>
+            <td>{{ c.tipo_cuenta }}</td>
+            <td>{{ c.saldo_inicial | number: '1.2-2' }}</td>
+            <td>
+              <span class="badge" [class.badge-on]="c.estado" [class.badge-off]="!c.estado">
+                {{ c.estado ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td class="col-actions">
+              <div class="actions">
+                <button type="button" class="btn-action btn-update" (click)="openEdit(c)">Actualizar</button>
+                <button type="button" class="btn-action btn-delete" (click)="askDelete(c)">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
+
+@if (showForm && editing) {
+  <app-cuenta-form
+    [cuenta]="editing"
+    (cancel)="closeForm()"
+    (saved)="onSaved()"
+  />
+}
+
+@if (showCreate) {
+  <app-cuenta-create
+    (cancel)="closeCreate()"
+    (saved)="onCreated()"
+  />
+}
+
+@if (confirmingDelete) {
+  <div class="modal-overlay" (click)="cancelDelete()"></div>
+  <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-cuenta-title">
+    <header class="confirm-header">
+      <h3 id="confirm-cuenta-title">Confirmar eliminación</h3>
+    </header>
+    <div class="confirm-body">
+      <p>
+        ¿Está seguro de eliminar la cuenta
+        <strong>{{ confirmingDelete.numero_cuenta }}</strong>
+        ({{ confirmingDelete.tipo_cuenta }})?
+      </p>
+      @if (deleteErrorMsg) {
+        <p class="error">{{ deleteErrorMsg }}</p>
+      }
+    </div>
+    <footer class="confirm-footer">
+      <button type="button" class="btn btn-light" (click)="cancelDelete()" [disabled]="deleting">Cancelar</button>
+      <button type="button" class="btn btn-danger" (click)="confirmDelete()" [disabled]="deleting">
+        {{ deleting ? 'Eliminando...' : 'Aceptar' }}
+      </button>
+    </footer>
+  </div>
+}

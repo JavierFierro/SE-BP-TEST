@@ -1,0 +1,104 @@
+<section class="page">
+  <h2 class="page-title">Reportes</h2>
+
+  <form [formGroup]="form" (ngSubmit)="buscar()" class="filters">
+    <div class="field">
+      <label>Identificación <span class="req">*</span></label>
+      <input type="text" formControlName="identificacion" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label>Fecha Inicio <span class="req">*</span></label>
+      <input type="date" formControlName="startDate" />
+    </div>
+    <div class="field">
+      <label>Fecha Fin <span class="req">*</span></label>
+      <input type="date" formControlName="endDate" />
+    </div>
+    <button type="submit" class="btn btn-secondary" [disabled]="form.invalid || loading || downloading">
+      {{ loading ? 'Cargando...' : 'Buscar' }}
+    </button>
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="descargar()"
+      [disabled]="form.invalid || loading || downloading"
+    >
+      {{ downloading ? 'Descargando...' : 'Descargar Reporte' }}
+    </button>
+  </form>
+
+  @if (errorMsg) {
+    <p class="error">{{ errorMsg }}</p>
+  }
+  @if (notFoundMsg) {
+    <p class="not-found">{{ notFoundMsg }}</p>
+  }
+
+  @if (reporte) {
+    <section class="cliente-card">
+      <h3>Información del Cliente</h3>
+      <div class="info-grid">
+        <div><span class="label">Nombre:</span> {{ reporte.cliente.nombre }}</div>
+        <div><span class="label">Identificación:</span> {{ reporte.cliente.identificacion }}</div>
+        <div><span class="label">Género:</span> {{ reporte.cliente.genero }}</div>
+        <div><span class="label">Edad:</span> {{ reporte.cliente.edad }}</div>
+        <div><span class="label">Teléfono:</span> {{ reporte.cliente.telefono }}</div>
+        <div><span class="label">Dirección:</span> {{ reporte.cliente.direccion }}</div>
+        <div>
+          <span class="label">Estado:</span>
+          <span class="badge" [class.badge-on]="reporte.cliente.estado" [class.badge-off]="!reporte.cliente.estado">
+            {{ reporte.cliente.estado ? 'Activo' : 'Inactivo' }}
+          </span>
+        </div>
+      </div>
+    </section>
+
+    @if (reporte.cuentas.length === 0) {
+      <p class="empty">El cliente no tiene cuentas en el rango seleccionado.</p>
+    }
+
+    @for (cuenta of reporte.cuentas; track cuenta.numero_cuenta) {
+      <section class="cuenta-section">
+        <header class="cuenta-header">
+          <div class="cuenta-title">
+            <h3>{{ cuenta.numero_cuenta }}</h3>
+            <span class="cuenta-tipo">{{ cuenta.tipo_cuenta }}</span>
+          </div>
+          <div class="cuenta-meta">
+            <span><strong>Saldo Inicial:</strong> {{ cuenta.saldo_inicial | number: '1.2-2' }}</span>
+            <span class="badge" [class.badge-on]="cuenta.estado" [class.badge-off]="!cuenta.estado">
+              {{ cuenta.estado ? 'Activo' : 'Inactivo' }}
+            </span>
+          </div>
+        </header>
+
+        @if (cuenta.movimientos.length > 0) {
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Creado</th>
+                <th>Tipo Movimiento</th>
+                <th>Valor</th>
+                <th>Saldo</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (m of cuenta.movimientos; track $index) {
+                <tr>
+                  <td>{{ m.createdDate | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+                  <td>{{ m.tipo_movimiento }}</td>
+                  <td [class.value-pos]="m.valor >= 0" [class.value-neg]="m.valor < 0">
+                    {{ m.valor | number: '1.2-2' }}
+                  </td>
+                  <td>{{ m.saldo | number: '1.2-2' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p class="empty">Sin movimientos en el rango seleccionado.</p>
+        }
+      </section>
+    }
+  }
+</section>
